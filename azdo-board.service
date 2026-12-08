@@ -5,8 +5,8 @@ Wants=network-online.target
 
 [Service]
 Type=simple
-WorkingDirectory=/home/bruno-sette/git/tools/azdo-board
-ExecStart=/home/bruno-sette/git/tools/azdo-board/run.sh prod
+WorkingDirectory=%h/git/tools/azdo-board
+ExecStart=%h/git/tools/azdo-board/run.sh prod
 Restart=on-failure
 RestartSec=5
 SuccessExitStatus=143
