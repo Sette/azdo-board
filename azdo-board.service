@@ -1,0 +1,17 @@
+[Unit]
+Description=Azure DevOps Board (azdo-board)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/git/tools/azdo-board
+ExecStart=%h/git/tools/azdo-board/run.sh prod
+Restart=on-failure
+RestartSec=5
+SuccessExitStatus=143
+Environment=NODE_ENV=production
+Environment=PATH=%h/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+[Install]
+WantedBy=default.target
